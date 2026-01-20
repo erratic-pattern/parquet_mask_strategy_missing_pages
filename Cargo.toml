@@ -1,0 +1,11 @@
+[package]
+name = "parquet_mask_strategy_missing_pages"
+version = "0.1.0"
+edition = "2024"
+description = "Reproducer for parquet 57.1.0 bug where Mask selection strategy tries to reads skipped pages"
+
+[dependencies]
+arrow = "=57.1.0"
+parquet = { version = "=57.1.0", features = ["arrow", "async"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs"] }
+futures = "0.3"
